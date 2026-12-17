@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionSeq AI — Real-World CNN & RNN Dual-Domain Studio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-brain text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">
+                        VisionSeq AI
+                    </h1>
+                    <p class="text-xs text-slate-400">Real-World CNN (Spatial Vision) & RNN (Temporal Sequence) Studio</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
+                    <span class="w-2 h-2 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span> PyTorch 2.13 Live
+                </span>
+                <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-950 text-indigo-300 border border-indigo-800">
+                    <i class="fa-solid fa-microchip mr-1.5"></i> {{ device }}
+                </span>
+                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                    Port: {{ port }}
+                </span>
+                <a href="/download/bundle.zip" class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-md transition">
+                    <i class="fa-solid fa-download mr-1.5"></i> Download Project ZIP
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <div class="bg-slate-900/60 border-b border-slate-800 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex space-x-6 overflow-x-auto py-2 text-sm font-medium" id="nav-tabs">
+                <button onclick="switchTab('tab-cnn')" id="btn-tab-cnn" class="tab-btn active-tab flex items-center px-3 py-2 border-b-2 border-cyan-400 text-cyan-400">
+                    <i class="fa-solid fa-x-ray mr-2"></i> 1. VisionCNN — Medical Image Classifier
+                </button>
+                <button onclick="switchTab('tab-rnn')" id="btn-tab-rnn" class="tab-btn flex items-center px-3 py-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-chart-line mr-2"></i> 2. SequenceRNN — Market Forecaster
+                </button>
+                <button onclick="switchTab('tab-kernel')" id="btn-tab-kernel" class="tab-btn flex items-center px-3 py-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-sliders mr-2"></i> 3. Conv2D Filter Sandbox
+                </button>
+                <button onclick="switchTab('tab-theory')" id="btn-tab-theory" class="tab-btn flex items-center px-3 py-2 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> 4. CNN vs RNN Architectural Guide
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ============================================================= -->
+        <!-- TAB 1: VisionCNN — Medical Radiograph Triage & Feature Maps   -->
+        <!-- ============================================================= -->
+        <section id="tab-cnn" class="tab-content block space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-cyan-400 font-semibold text-sm mb-1">
+                            <i class="fa-solid fa-lungs"></i> <span>COMPUTER VISION IN HEALTHCARE</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">Chest Radiograph Pneumonia Screening CNN</h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Demonstrates 2D Convolution layers (<code class="text-cyan-300">Conv2d</code>), Batch Normalization, Max Pooling, and internal intermediate feature map activation grids.
+                        </p>
+                    </div>
+
+                    <!-- Clinical Case Selector Controls -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Select Patient Case:</label>
+                            <select id="cnn-case-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none">
+                                <optgroup label="Healthy Patients (Normal)">
+                                    <option value="CASE-101">Patient A - Normal Lungs (Clear)</option>
+                                    <option value="CASE-102">Patient B - Normal Lungs (Healthy)</option>
+                                    <option value="CASE-103">Patient C - Normal Lungs (Bilateral)</option>
+                                    <option value="CASE-104">Patient D - Normal Lungs (Geriatric)</option>
+                                </optgroup>
+                                <optgroup label="Pneumonia Cases (Pathology)">
+                                    <option value="CASE-201" selected>Patient E - Right Lobar Pneumonia</option>
+                                    <option value="CASE-202">Patient F - Bilateral Pneumonia</option>
+                                    <option value="CASE-203">Patient G - Left Basal Pneumonia</option>
+                                    <option value="CASE-204">Patient H - Multifocal Pneumonia</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="pt-5">
+                            <button id="btn-run-cnn" onclick="runCNNInference()" class="px-5 py-2 bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-medium rounded-lg text-sm shadow-lg shadow-cyan-500/25 flex items-center space-x-2 transition">
+                                <i class="fa-solid fa-play"></i> <span>Run CNN Triage</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Triage Diagnostic Panel -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <!-- Radiograph Preview -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-col items-center justify-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Input Chest Radiograph</span>
+                        <div class="w-56 h-56 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 flex items-center justify-center relative">
+                            <img id="cnn-input-img" src="" alt="Radiograph" class="w-full h-full object-contain">
+                            <div id="cnn-img-loader" class="absolute inset-0 bg-slate-900/80 flex items-center justify-center hidden">
+                                <i class="fa-solid fa-circle-notch fa-spin text-cyan-400 text-2xl"></i>
+                            </div>
+                        </div>
+                        <p id="cnn-case-title" class="text-xs text-center text-slate-300 font-medium mt-3">Loading Case...</p>
+                        <p id="cnn-clinical-desc" class="text-xs text-center text-slate-500 mt-1 italic max-w-xs"></p>
+                    </div>
+
+                    <!-- AI Diagnostic Output Card -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">CNN Model Diagnosis</span>
+                                <span id="cnn-match-badge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800">
+                                    <i class="fa-solid fa-circle-check mr-1"></i> Match
+                                </span>
+                            </div>
+
+                            <div class="my-3">
+                                <h3 id="cnn-prediction-label" class="text-3xl font-extrabold text-rose-400 flex items-center">
+                                    Pneumonia
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1">Ground Truth: <span id="cnn-ground-truth" class="text-slate-200 font-semibold">Pneumonia</span></p>
+                            </div>
+
+                            <div class="mt-4 space-y-3">
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span class="text-slate-400">Pneumonia Probability:</span>
+                                        <span id="cnn-prob-pneumonia" class="text-rose-400 font-bold">99.8%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2">
+                                        <div id="cnn-bar-pneumonia" class="bg-gradient-to-r from-orange-500 to-rose-500 h-2 rounded-full" style="width: 99%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-medium mb-1">
+                                        <span class="text-slate-400">Normal Lung Probability:</span>
+                                        <span id="cnn-prob-normal" class="text-cyan-400 font-bold">0.2%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-800 rounded-full h-2">
+                                        <div id="cnn-bar-normal" class="bg-gradient-to-r from-cyan-600 to-blue-500 h-2 rounded-full" style="width: 1%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 mt-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span>Overall Confidence:</span>
+                                <span id="cnn-confidence-val" class="text-white font-bold text-sm">99.8%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CNN Architecture Flowcard -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Spatial Convolution Pipeline</span>
+                            <ul class="mt-3 space-y-2.5 text-xs text-slate-300">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-layer-group text-cyan-400 mr-2 mt-0.5"></i>
+                                    <span><strong>Block 1:</strong> Conv2D(1→16, 3x3) + BatchNorm + ReLU + MaxPool(2x2) → <code class="text-cyan-300">32x32x16</code></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-layer-group text-indigo-400 mr-2 mt-0.5"></i>
+                                    <span><strong>Block 2:</strong> Conv2D(16→32, 3x3) + BatchNorm + ReLU + MaxPool(2x2) → <code class="text-indigo-300">16x16x32</code></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-layer-group text-purple-400 mr-2 mt-0.5"></i>
+                                    <span><strong>Block 3:</strong> Conv2D(32→64, 3x3) + BatchNorm + ReLU + MaxPool(2x2) → <code class="text-purple-300">8x8x64</code></span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-network-wired text-emerald-400 mr-2 mt-0.5"></i>
+                                    <span><strong>Classifier:</strong> AdaptiveAvgPool(4x4) → Linear(1024→128) → Dropout(0.3) → Softmax(2)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 p-2.5 bg-slate-900 rounded-lg text-xs text-slate-400 border border-slate-800">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>
+                            <strong>Inductive Bias:</strong> Local receptive fields + weight sharing ensure translation invariance across the thoracic cavity.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Feature Map Activation Explorer -->
+                <div class="mt-8 border-t border-slate-800 pt-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="text-base font-bold text-white flex items-center">
+                                <i class="fa-solid fa-microscope text-cyan-400 mr-2"></i>
+                                Deep Layer Feature Map Visualizer (Interpretability)
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                Visualizing what intermediate convolution filters learn from shallow edges to deep pathological opacities.
+                            </p>
+                        </div>
+                        <span class="text-xs text-slate-500 font-mono">8 Sample Activation Channels Per Block</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Conv Block 1 Features -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold text-cyan-300 uppercase tracking-wide">Conv Block 1 (Shallow)</h4>
+                                <span class="text-xs font-mono text-slate-500">64x64</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">Extracts sharp anatomical edges, rib cage borders, and vertical boundaries.</p>
+                            <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-900">
+                                <img id="cnn-fmap1" src="" alt="Conv1 Features" class="w-full h-auto">
+                            </div>
+                        </div>
+
+                        <!-- Conv Block 2 Features -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold text-indigo-300 uppercase tracking-wide">Conv Block 2 (Mid-Level)</h4>
+                                <span class="text-xs font-mono text-slate-500">32x32</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">Captures pulmonary tissue textures, vascular density, and early infiltrate clusters.</p>
+                            <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-900">
+                                <img id="cnn-fmap2" src="" alt="Conv2 Features" class="w-full h-auto">
+                            </div>
+                        </div>
+
+                        <!-- Conv Block 3 Features -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold text-purple-300 uppercase tracking-wide">Conv Block 3 (Deep Semantic)</h4>
+                                <span class="text-xs font-mono text-slate-500">16x16</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-3">High-level semantic representations distinguishing consolidation lesions from healthy lung fields.</p>
+                            <div class="rounded-lg overflow-hidden border border-slate-800 bg-slate-900">
+                                <img id="cnn-fmap3" src="" alt="Conv3 Features" class="w-full h-auto">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: SequenceRNN — Financial Market & Crypto Forecaster     -->
+        <!-- ============================================================= -->
+        <section id="tab-rnn" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-emerald-400 font-semibold text-sm mb-1">
+                            <i class="fa-solid fa-arrow-trend-up"></i> <span>TEMPORAL SEQUENCE MODELING IN QUANT FINANCE</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">Financial & Energy Demand Multi-Step Recurrent Forecaster</h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Compare <strong class="text-amber-300">Vanilla RNN</strong>, <strong class="text-emerald-300">LSTM</strong>, and <strong class="text-purple-300">GRU</strong> architectures. Observe gating mechanics and vanishing gradient mitigation.
+                        </p>
+                    </div>
+
+                    <!-- Market Forecast Controls -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Select Asset Class:</label>
+                            <select id="rnn-asset-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="Energy_Index" selected>S&P Energy Sector (Seasonal Cyclical)</option>
+                                <option value="Crypto_Asset">Crypto Volatility Asset (Regime Shifts)</option>
+                                <option value="Tech_Index">Tech Growth Index (Secular Drift)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Recurrent Engine:</label>
+                            <select id="rnn-model-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="COMPARE_ALL" selected>⚡ Compare All 3 (RNN vs LSTM vs GRU)</option>
+                                <option value="LSTM">LSTM (Long Short-Term Memory)</option>
+                                <option value="GRU">GRU (Gated Recurrent Unit)</option>
+                                <option value="RNN">Vanilla RNN (Elman Network)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1">Forecast Horizon:</label>
+                            <select id="rnn-horizon-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="10" selected>10 Trading Days Ahead</option>
+                                <option value="7">7 Trading Days Ahead</option>
+                                <option value="5">5 Trading Days Ahead</option>
+                            </select>
+                        </div>
+                        <div class="pt-5">
+                            <button id="btn-run-rnn" onclick="runRNNForecast()" class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-medium rounded-lg text-sm shadow-lg shadow-emerald-500/25 flex items-center space-x-2 transition">
+                                <i class="fa-solid fa-chart-line"></i> <span>Generate Forecast</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Time-Series Chart Container -->
+                <div class="mt-6 bg-slate-950 border border-slate-800 rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm font-bold text-white">Price Action & Multi-Step Sequential Trajectory</span>
+                            <span id="chart-asset-badge" class="px-2 py-0.5 text-xs font-semibold rounded bg-slate-800 text-emerald-400">
+                                S&P Energy Sector
+                            </span>
+                        </div>
+                        <div class="flex items-center space-x-4 text-xs font-medium">
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-cyan-400 mr-1.5 inline-block"></span> Past 30 Days (Lookback)</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-slate-300 mr-1.5 inline-block"></span> Actual Future (Ground Truth)</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-400 mr-1.5 inline-block"></span> LSTM</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-purple-400 mr-1.5 inline-block"></span> GRU</span>
+                            <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-400 mr-1.5 inline-block"></span> Vanilla RNN</span>
+                        </div>
+                    </div>
+
+                    <div class="relative h-80 w-full">
+                        <canvas id="marketForecastChart"></canvas>
+                        <div id="rnn-chart-loader" class="absolute inset-0 bg-slate-950/80 flex items-center justify-center hidden">
+                            <i class="fa-solid fa-circle-notch fa-spin text-emerald-400 text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Performance Metric Scorecard -->
+                <div class="mt-6">
+                    <h3 class="text-base font-bold text-white mb-3 flex items-center">
+                        <i class="fa-solid fa-table-list text-emerald-400 mr-2"></i>
+                        Empirical Econometric & Machine Learning Benchmark
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-left text-sm divide-y divide-slate-800 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                            <thead class="bg-slate-900 text-xs uppercase font-semibold text-slate-400">
+                                <tr>
+                                    <th class="px-5 py-3">Recurrent Architecture</th>
+                                    <th class="px-5 py-3">MSE (Lower is Better)</th>
+                                    <th class="px-5 py-3">RMSE ($ Price)</th>
+                                    <th class="px-5 py-3">MAE ($ Dollar)</th>
+                                    <th class="px-5 py-3">MAPE %</th>
+                                    <th class="px-5 py-3">Directional Trend Accuracy</th>
+                                    <th class="px-5 py-3">Gating Mechanism</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rnn-metrics-body" class="divide-y divide-slate-800 text-slate-300 font-mono text-xs">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recurrent Gating Breakdown Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <!-- Vanilla RNN Card -->
+                    <div class="bg-slate-950 border border-amber-900/40 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-amber-400 text-sm">Vanilla RNN (Elman 1990)</h4>
+                                <span class="px-2 py-0.5 text-xs rounded bg-amber-950 text-amber-300 border border-amber-800">No Gates</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-400 mb-3 bg-slate-900 p-2 rounded border border-slate-800">
+                                h_t = tanh(W_ih·x_t + W_hh·h_{t-1} + b)
+                            </p>
+                            <p class="text-xs text-slate-300 mb-3">
+                                Hidden state is overwritten completely at each step. Repeated continuous matrix multiplication by <code class="text-amber-300">W_hh</code> causes gradients across 30+ steps to exponentially vanish towards 0.
+                            </p>
+                        </div>
+                        <div class="text-xs text-rose-400 font-medium">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> Vulnerable to long-term memory loss.
+                        </div>
+                    </div>
+
+                    <!-- LSTM Card -->
+                    <div class="bg-slate-950 border border-emerald-900/40 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-emerald-400 text-sm">LSTM (Hochreiter 1997)</h4>
+                                <span class="px-2 py-0.5 text-xs rounded bg-emerald-950 text-emerald-300 border border-emerald-800">3 Gates + Cell</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-400 mb-3 bg-slate-900 p-2 rounded border border-slate-800">
+                                C_t = f_t ⊙ C_{t-1} + i_t ⊙ C~_t
+                            </p>
+                            <p class="text-xs text-slate-300 mb-3">
+                                <strong>Constant Error Carousel:</strong> The additive cell state update acts as an uninterrupted highway for gradient flow. Forget (<code class="text-emerald-300">f_t</code>), Input (<code class="text-emerald-300">i_t</code>), and Output (<code class="text-emerald-300">o_t</code>) gates regulate retention.
+                            </p>
+                        </div>
+                        <div class="text-xs text-emerald-400 font-medium">
+                            <i class="fa-solid fa-shield-check mr-1"></i> Immune to vanishing gradients.
+                        </div>
+                    </div>
+
+                    <!-- GRU Card -->
+                    <div class="bg-slate-950 border border-purple-900/40 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-purple-400 text-sm">GRU (Cho et al. 2014)</h4>
+                                <span class="px-2 py-0.5 text-xs rounded bg-purple-950 text-purple-300 border border-purple-800">2 Gates</span>
+                            </div>
+                            <p class="text-xs font-mono text-slate-400 mb-3 bg-slate-900 p-2 rounded border border-slate-800">
+                                h_t = (1 - z_t) ⊙ h_{t-1} + z_t ⊙ h~_t
+                            </p>
+                            <p class="text-xs text-slate-300 mb-3">
+                                Streamlines memory into a single state via Reset (<code class="text-purple-300">r_t</code>) and Update (<code class="text-purple-300">z_t</code>) gates. Achieves comparable expressivity to LSTM with 25% fewer parameters and faster training.
+                            </p>
+                        </div>
+                        <div class="text-xs text-purple-400 font-medium">
+                            <i class="fa-solid fa-bolt mr-1"></i> Fastest gated convergence.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 3: Conv2D Filter Sandbox                                 -->
+        <!-- ============================================================= -->
+        <section id="tab-kernel" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-indigo-400 font-semibold text-sm mb-1">
+                            <i class="fa-solid fa-filter"></i> <span>SPATIAL CONVOLUTION MATHEMATICS</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">2D Discrete Convolution Kernel Sandbox</h2>
+                        <p class="text-sm text-slate-400 mt-1">
+                            Explore how sliding a 3x3 filter across an image computes dot products to isolate directional edges, ridges, and textures.
+                        </p>
+                    </div>
+
+                    <!-- Preset Kernel Selection -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="selectPresetKernel('sobel_horizontal')" class="kernel-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200">
+                            Sobel Horiz (Vertical Edges)
+                        </button>
+                        <button onclick="selectPresetKernel('sobel_vertical')" class="kernel-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200">
+                            Sobel Vert (Horiz Edges)
+                        </button>
+                        <button onclick="selectPresetKernel('edge_laplacian')" class="kernel-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200">
+                            Laplacian (All Edges)
+                        </button>
+                        <button onclick="selectPresetKernel('sharpen')" class="kernel-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200">
+                            Sharpen
+                        </button>
+                        <button onclick="selectPresetKernel('gaussian_blur')" class="kernel-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200">
+                            Gaussian Blur
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+                    <!-- 3x3 Kernel Matrix Editor -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-bold text-white">Kernel Matrix K (3x3)</h3>
+                                <span class="text-xs text-cyan-400 font-mono">Editable weights</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mb-4" id="kernel-desc-text">
+                                Sobel Horizontal Kernel: Highlights vertical anatomical lines like ribs and the mediastinal column.
+                            </p>
+
+                            <!-- 3x3 Grid of number inputs -->
+                            <div class="grid grid-cols-3 gap-2 max-w-[240px] mx-auto p-3 bg-slate-900 rounded-xl border border-slate-800 shadow-inner">
+                                <input id="k00" type="number" step="0.1" value="-1" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k01" type="number" step="0.1" value="0" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k02" type="number" step="0.1" value="1" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k10" type="number" step="0.1" value="-2" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k11" type="number" step="0.1" value="0" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k12" type="number" step="0.1" value="2" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k20" type="number" step="0.1" value="-1" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k21" type="number" step="0.1" value="0" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                                <input id="k22" type="number" step="0.1" value="1" class="w-full text-center bg-slate-950 border border-slate-700 rounded py-1.5 text-xs font-mono text-cyan-300 font-bold focus:ring-1 focus:ring-cyan-500">
+                            </div>
+                        </div>
+
+                        <div class="mt-6 space-y-3">
+                            <button onclick="applyCustomFilter()" class="w-full py-2 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-medium rounded-lg text-sm shadow-md transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Convolve Image with Matrix</span>
+                            </button>
+                            <div class="text-xs text-slate-500 text-center font-mono">
+                                Formula: S(i, j) = Σ Σ I(i+m, j+n) · K(m, n)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Image Display -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Input Image I (64x64)</span>
+                        <div class="w-64 h-64 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 flex items-center justify-center">
+                            <img id="filter-input-img" src="" alt="Filter Input" class="w-full h-full object-contain">
+                        </div>
+                        <span class="text-xs text-slate-500 mt-2">Thoracic Cavity Base Radiograph</span>
+                    </div>
+
+                    <!-- Output Convolved Feature Map Display -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 flex flex-col items-center justify-center">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-3">Output Feature Map S (64x64)</span>
+                        <div class="w-64 h-64 rounded-lg overflow-hidden border border-cyan-800/50 bg-slate-900 flex items-center justify-center relative shadow-lg shadow-cyan-950/40">
+                            <img id="filter-output-img" src="" alt="Filter Output" class="w-full h-full object-contain">
+                            <div id="filter-loader" class="absolute inset-0 bg-slate-950/80 flex items-center justify-center hidden">
+                                <i class="fa-solid fa-circle-notch fa-spin text-cyan-400 text-2xl"></i>
+                            </div>
+                        </div>
+                        <div id="filter-stats" class="text-xs font-mono text-slate-400 mt-2 flex space-x-3">
+                            <span>Min: 0.0</span>
+                            <span>Max: 1.0</span>
+                            <span>Mean: 0.28</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 4: Architecture & Mathematical Guide                     -->
+        <!-- ============================================================= -->
+        <section id="tab-theory" class="tab-content hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                <div class="border-b border-slate-800 pb-5 mb-6">
+                    <h2 class="text-xl font-bold text-white flex items-center">
+                        <i class="fa-solid fa-book-open text-cyan-400 mr-2.5"></i>
+                        CNN (Spatial Vision) vs RNN (Temporal Sequence) Architectural Masterclass
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">
+                        Comprehensive theoretical and mathematical breakdown of why computer vision utilizes convolutional spatial inductive biases while sequence time-series relies on recurrent temporal gates.
+                    </p>
+                </div>
+
+                <!-- Comprehensive Comparison Matrix -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-left text-sm divide-y divide-slate-800 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <thead class="bg-slate-900 text-xs uppercase font-semibold text-slate-400">
+                            <tr>
+                                <th class="px-5 py-3">Architectural Axis</th>
+                                <th class="px-5 py-3 text-cyan-400">Convolutional Neural Network (CNN)</th>
+                                <th class="px-5 py-3 text-emerald-400">Recurrent Neural Network (RNN / LSTM / GRU)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-300 text-xs leading-relaxed">
+                            <tr>
+                                <td class="px-5 py-3 font-semibold text-white">Target Data Domain</td>
+                                <td class="px-5 py-3 text-cyan-200">Grid structured spatial data: 2D images, 3D CT/MRI scans, video frames.</td>
+                                <td class="px-5 py-3 text-emerald-200">Sequential temporal data: Financial stock prices, sensor time-series, audio, speech, natural language.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-5 py-3 font-semibold text-white">Fundamental Inductive Bias</td>
+                                <td class="px-5 py-3 text-cyan-200"><strong>Translation Invariance & Local Connectivity:</strong> An edge or pneumonia nodule has the same physical meaning regardless of where it appears in the image.</td>
+                                <td class="px-5 py-3 text-emerald-200"><strong>Temporal Causality & Stationarity:</strong> Current state depends conditionally on historical context; transition laws are invariant across time steps.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-5 py-3 font-semibold text-white">Weight Sharing Mechanism</td>
+                                <td class="px-5 py-3 text-cyan-200">Spatial weight sharing: The identical 3x3 filter slides across all (x, y) coordinates of the feature map.</td>
+                                <td class="px-5 py-3 text-emerald-200">Temporal weight sharing: The identical recurrent transition matrices (W_ih, W_hh) are applied at every time step t = 1 ... T.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-5 py-3 font-semibold text-white">Gradient Flow & Bottlenecks</td>
+                                <td class="px-5 py-3 text-cyan-200">Gradients flow back through spatial pooling and convolution layers; easily stabilized via <strong>BatchNorm2d</strong> and skip connections.</td>
+                                <td class="px-5 py-3 text-emerald-200">Backpropagation Through Time (BPTT): Gradients decay exponentially (0.9^30 = 0.04) in Vanilla RNN. Solved by <strong>LSTM Constant Error Carousel</strong> (additive cell state).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-5 py-3 font-semibold text-white">Computational Parallelism</td>
+                                <td class="px-5 py-3 text-cyan-200">Highly parallelizable: Convolution over all pixels can execute concurrently on GPU tensor cores.</td>
+                                <td class="px-5 py-3 text-emerald-200">Inherently sequential: Hidden state h_t strictly requires h_{t-1}, creating sequential execution constraints during training and inference.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mathematical Formulations Carousel / Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <!-- CNN Math Card -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                        <div class="flex items-center space-x-2 text-cyan-400 font-bold text-sm mb-3">
+                            <i class="fa-solid fa-square-root-variable"></i>
+                            <span>Mathematical Formulation of Conv2D</span>
+                        </div>
+                        <div class="p-3 bg-slate-900 rounded-lg font-mono text-xs text-cyan-300 mb-3 border border-slate-800">
+                            S(i, j) = (I * K)(i, j) = Σ_{m=-k}^k Σ_{n=-k}^k I(i-m, j-n) · K(m, n)
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            The output feature map <code class="text-cyan-300">S</code> at coordinate <code class="text-cyan-300">(i, j)</code> is the sum of element-wise products between the receptive field patch and kernel <code class="text-cyan-300">K</code>. Output dimension with padding <code class="text-cyan-300">P</code> and stride <code class="text-cyan-300">S</code> is given by:
+                        </p>
+                        <div class="p-2 bg-slate-900 rounded font-mono text-xs text-slate-300 my-2">
+                            Dim_{out} = ⌊(Dim_{in} + 2P - K) / S⌋ + 1
+                        </div>
+                    </div>
+
+                    <!-- LSTM Math Card -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                        <div class="flex items-center space-x-2 text-emerald-400 font-bold text-sm mb-3">
+                            <i class="fa-solid fa-infinity"></i>
+                            <span>The LSTM Constant Error Carousel (CEC)</span>
+                        </div>
+                        <div class="p-3 bg-slate-900 rounded-lg font-mono text-xs text-emerald-300 mb-3 border border-slate-800">
+                            C_t = f_t ⊙ C_{t-1} + i_t ⊙ tanh(W_c·[h_{t-1}, x_t] + b_c)
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Because the cell state <code class="text-emerald-300">C_t</code> is updated through an <strong>additive</strong> relationship rather than continuous matrix multiplication, the partial derivative ∂C_t / ∂C_{t-1} equals <code class="text-emerald-300">f_t</code>. When the forget gate is near 1, error signals propagate backwards through time across hundreds of steps without decaying to zero!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+        VisionSeq AI — Built with PyTorch 2.13, FastAPI & Chart.js | Deep Learning Pair-Programming Edition
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
