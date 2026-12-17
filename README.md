@@ -10,6 +10,30 @@ An interactive educational project that demonstrates a 2D CNN for synthetic ches
 - FastAPI web interface and terminal CLI
 - Pretrained checkpoint files and synthetic data-generation utilities
 
+## Screenshots
+
+### CNN medical image dashboard
+
+![VisionSeq AI CNN dashboard](images/visionseq-dashboard.png)
+
+### RNN, LSTM, and GRU market forecasting dashboard
+
+![VisionSeq AI recurrent forecasting dashboard](images/visionseq-rnn.png)
+
+## Technologies Used
+
+| Area | Technologies |
+| --- | --- |
+| Programming language | Python 3.10+ |
+| Deep learning | PyTorch, TorchVision-compatible tensor operations, NumPy |
+| CNN | 2D convolution, batch normalization, ReLU, max pooling, adaptive average pooling |
+| Recurrent models | Vanilla RNN, LSTM, GRU |
+| Web backend | FastAPI, Uvicorn, Pydantic |
+| Frontend | HTML5, CSS3, JavaScript, Jinja2 templates, Tailwind-style utility CSS, Chart.js |
+| Data visualization | Matplotlib, NumPy |
+| Model checkpoints | PyTorch `.pth` state dictionaries, NumPy `.npy` scaler data |
+| Development tools | Git, GitHub, PowerShell |
+
 ## Important
 
 The radiographs and market data are synthetic. This project is not for clinical diagnosis, medical treatment decisions, or real financial trading.
